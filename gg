@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 Letter Username Finder</title>
+<style>
+body {
+  background:#101010;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:25px;
+}
+h1 {color:white}
+button {
+  background:white;
+  color:black;
+  border:0;
+  padding:13px 20px;
+  margin:7px;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+}
+#names {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:20px;
+}
+.name {
+  background:#242424;
+  padding:16px;
+  border-radius:10px;
+  font-size:20px;
+}
+input {
+  padding:12px;
+  border-radius:8px;
+  width:75%;
+  margin:10px;
+}
+</style>
+</head>
+<body>
+
+<h1>4 LETTER FINDER</h1>
+<p>Find your next TikTok username</p>
+
+<button onclick="generate()">Generate Names</button>
+<button onclick="generate()">More Names</button>
+
+<div id="names"></div>
+
+<h3>Save Your Favorite</h3>
+<input id="favorite" maxlength="4"
+placeholder="Enter 4 letters">
+<br>
+<button onclick="save()">Save</button>
+
+<h3>My Favorites</h3>
+<div id="saved"></div>
+
+<script>
+function randomName() {
+ const chars="abcdefghijklmnopqrstuvwxyz";
+ let name="";
+ for(let i=0;i<4;i++){
+  name+=chars[Math.floor(Math.random()*26)];
+ }
+ return name;
+}
+
+function generate(){
+ const names=document.getElementById("names");
+ names.innerHTML="";
+ const used=new Set();
+
+ while(used.size<40){
+  used.add(randomName());
+ }
+
+ used.forEach(name=>{
+  const item=document.createElement("div");
+  item.className="name";
+  item.textContent=name;
+  item.onclick=()=>{
+   document.getElementById("favorite").value=name;
+  };
+  names.appendChild(item);
+ });
+}
+
+function save(){
+ const name=document.getElementById("favorite").value.toLowerCase();
+ if(!/^[a-z]{4}$/.test(name)){
+  alert("Enter exactly 4 letters!");
+  return;
+ }
+ const item=document.createElement("div");
+ item.className="name";
+ item.textContent=name;
+ document.getElementById("saved").appendChild(item);
+}
+
+generate();
+</script>
+</body>
+</html>
